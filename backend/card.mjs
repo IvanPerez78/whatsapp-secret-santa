@@ -50,7 +50,7 @@ export async function renderCard(name, wishlist) {
   ctx.textBaseline = 'middle'
   const person = layout(ctx, name.trim().replace(/\s+/gu, ' '),
     size => `bold ${size}px "Noto Serif", Georgia, serif`, 80, 130)
-  const gifts = layout(ctx, wishlist?.trim().replace(/\s*\n\s*/gu, ' • ').replace(/\s+/gu, ' ') || 'None',
+  const gifts = layout(ctx, wishlist?.trim().replace(/\s*\n\s*/gu, ' • ').replace(/\s+/gu, ' ') || 'Suprise me',
     size => `${size}px "Noto Sans", Arial, sans-serif`, 36, 350 - person.height)
   let y = 512 - (person.height + gifts.height + 144) / 2
   function block({font, lines, step}, color) {

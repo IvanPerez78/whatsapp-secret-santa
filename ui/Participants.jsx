@@ -20,9 +20,9 @@ function ParticipantDetails({person, saved, number, total, onSubmit, error, send
     <input id="preferredName" disabled={sending} maxLength={60} placeholder={person.name}
       value={preferredName} onChange={event => setPreferredName(event.target.value)} />
     <label htmlFor="wishlist">Wishlist (optional)</label>
-    <textarea id="wishlist" disabled={sending} rows={4} maxLength={400} placeholder="None"
+    <textarea id="wishlist" disabled={sending} rows={4} maxLength={400} placeholder="Suprise me"
       value={wishlist} onChange={event => setWishlist(event.target.value)} />
-    <p>A blank name uses the contact name. A blank wishlist defaults to “None”.</p>
+    <p>A blank name uses the contact name. A blank wishlist defaults to “Suprise me”.</p>
     <footer>
       <p>{last
         ? <strong>This will send all {total} assignments on WhatsApp, including each recipient’s name and wishlist. Previous messages can’t be recalled by a redraw.</strong>

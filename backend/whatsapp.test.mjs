@@ -72,9 +72,9 @@ test('cards are private, the organizer receives two texts, and only counts persi
   assert.deepEqual(body, { delivery: { drawId: body.delivery.drawId, resetAt: body.delivery.resetAt, status: 'complete', sent: 2, total: 2 } })
   assert.equal(messages[0].to, 'A')
   assert.equal(messages[0].options.isViewOnce, true)
-  assert.deepEqual(messages[0].content, { name: 'Me', wishlist: 'None' })
+  assert.deepEqual(messages[0].content, { name: 'Me', wishlist: 'Suprise me' })
   assert.deepEqual(messages.slice(1).map(m => [m.to, m.content]), [
-    ['self', 'your secret santa is A\nWishlist: None'], ['self', '...'],
+    ['self', 'your secret santa is A\nWishlist: Suprise me'], ['self', '...'],
   ])
   const [file] = readdirSync(lockDir)
   assert.deepEqual(JSON.parse(readFileSync(join(lockDir, file))), body.delivery)
@@ -116,7 +116,7 @@ test('invalid preferences do not lock the draw, blank fields fall back to contac
   const wishlist = 'b'.repeat(400)
   assert.equal((await submit({ id: 'B', preferredName, wishlist })).status, 200)
   assert.deepEqual(messages.map(m => m.content), [
-    { name: preferredName, wishlist }, { name: 'A', wishlist: 'None' },
+    { name: preferredName, wishlist }, { name: 'A', wishlist: 'Suprise me' },
   ])
 })
 

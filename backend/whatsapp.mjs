@@ -252,7 +252,7 @@ export function createWhatsAppApi(host, Client = whatsapp.Client, {
         const selected = participants.map(({ id, preferredName, wishlist }) => ({
           id,
           name: preferredName?.trim() || people.get(id).name,
-          wishlist: wishlist?.trim() || 'None',
+          wishlist: wishlist?.trim() || 'Suprise me',
         }))
         const inputs = participants.map(({ id, preferredName = '', wishlist = '' }) => ({
           id, preferredName, wishlist,
