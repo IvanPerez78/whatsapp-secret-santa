@@ -1,0 +1,124 @@
+body {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(ellipse at top, #226658, #0a362e);
+  color: #123e33;
+  font: 16px/1.55 system-ui, sans-serif;
+}
+main {
+  display: grid;
+  grid-template-columns: 1fr minmax(280px, 320px);
+  grid-template-rows: auto 1fr;
+  gap: 20px 40px;
+  background: #fffaf0;
+  width: min(82vw, 670px);
+  margin: 20px auto;
+  padding: clamp(20px, 5vw, 52px);
+  border-radius: 24px;
+  box-shadow: 0 24px 80px #001b1944;
+}
+header { display: flex; align-items: center; gap: 12px }
+svg { width: 40px; color: #b3332c }
+h1 { font: bold clamp(32px, 4.7vw, 44px) Georgia, serif; letter-spacing: -1.5px; margin: 0 }
+h2 { font-size: 19px; margin: 0 0 16px }
+ol { margin: 0; padding: 0; list-style: none; counter-reset: steps }
+li { counter-increment: steps; padding-left: 36px; position: relative; margin-top: 16px }
+li::before {
+  content: counter(steps);
+  position: absolute;
+  left: 0;
+  border-radius: 50%;
+  background: #edeadd;
+  text-align: center;
+  font: bold 14px/26px system-ui;
+  width: 26px;
+}
+.connection {
+  grid-area: 1 / 2 / 3 / 3;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  text-align: center;
+  background: white;
+  border: 1px solid #e5e3d7;
+  border-radius: 16px;
+  min-height: 330px;
+}
+p { font-weight: 600; margin: 12px }
+img { width: 100%; border-radius: 16px }
+img + p { margin-top: 0 }
+.spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid #e6eee7;
+  border-top-color: #12654d;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg) } }
+@media (prefers-reduced-motion: reduce) { .spinner { animation: none } }
+button {
+  cursor: pointer;
+  font: inherit;
+  font-weight: 650;
+  background: #12654d;
+  color: white;
+  border: 0;
+  border-radius: 30px;
+  padding: 10px 26px;
+}
+button:hover { background: #104637 }
+main:has(header + .connection) { align-items: center; grid-template-rows: auto }
+header + .connection { min-height: 110px }
+@media (max-width: 760px) {
+  main { display: flex; flex-direction: column; width: min(81vw, 320px) }
+  header { justify-content: center }
+  .connection { order: 1; min-height: min(90vw, 350px) }
+  section { order: 2; font-size: 15px }
+  h2 { margin-bottom: 8px }
+  li { margin-top: 8px }
+}
+.linked { display: block }
+.linked header { flex-wrap: wrap; margin-bottom: 24px }
+.linked small { background: #deefe5; padding: 4px 12px; border-radius: 24px }
+.participants { overflow-wrap: anywhere }
+.participants details { background: white; border: 1px solid #c1cfc6; border-radius: 12px }
+.participants summary { padding: 12px; cursor: pointer; font-weight: 600 }
+.participants input[type=search] {
+  width: calc(100% - 24px);
+  margin: 0 12px;
+  padding: 10px;
+  border: 1px solid #c1cfc6;
+  border-radius: 8px;
+  font: inherit;
+}
+.contacts { max-height: min(220px, 30vh); overflow: auto; margin: 8px }
+.participants label { display: flex; align-items: center; gap: 8px; padding: 10px 4px; cursor: pointer }
+.contacts label:hover { background: #f2f7f3 }
+.participants input[type=checkbox] { flex: none; width: 18px; height: 18px; accent-color: #12654d }
+.participants h3 { margin: 12px 0 8px; font-size: 16px }
+.chips { display: flex; flex-wrap: wrap; gap: 8px }
+.chips span { display: flex; align-items: center; gap: 4px; background: #deefe5; border-radius: 8px; padding-left: 12px }
+.chips button { background: transparent; color: inherit; padding: 0 10px; font-size: 24px }
+.chips button:hover { color: #b3332c }
+.participants footer { display: flex; align-items: center; flex-wrap: wrap; gap: 16px; margin-top: 16px; border-top: 1px solid #deddd2; padding-top: 20px }
+.participants p { margin: 0; font-size: 15px; font-weight: 400; flex: 1 1 250px }
+button:disabled { color: #58675e; background: #e2e6df; cursor: not-allowed }
+.participants p[role="alert"] { color: #a12b26; margin-top: 12px }
+.profile h2 { font-size: 25px; margin: 0 0 12px }
+.profile label { cursor: auto; font-weight: 600; padding-left: 0 }
+.profile input, .profile textarea {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  border: 1px solid #c1cfc6;
+  border-radius: 8px;
+  font: 16px/1.5 system-ui;
+  resize: vertical;
+}
+.draw-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 20px }
+.draw-actions button + button { background: #e3ece5; color: #104637 }
+.draw-actions button + button:hover { background: #c5dfd3 }
