@@ -1,3 +1,5 @@
+I built this WhatsApp Secret Santa app with OpenAI Codex to explore how coding agents can help prototype and test a real project.
+
 Install Node.js 22.12 or newer and Git.
 
 Run these commands in a terminal:
